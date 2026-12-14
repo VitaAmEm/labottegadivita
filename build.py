@@ -103,6 +103,7 @@ def page(path, title, desc, body, *, depth, current="", jsonld=None, og_image=No
     nav = "".join(f'<a href="{p}{h}"{cur if h == current else ""}>{t}</a>' for h, t in NAV)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     t = title if full_title else f"{title} | La Bottega di Vita"
+    body_cls = ' class="home"' if path == "" else ""
     contact_bits = [f'<a href="{TEL}">{PHONE}</a>', f'<a href="{IG_URL}" target="_blank" rel="noopener">Instagram @{INSTAGRAM}</a>']
     if EMAIL: contact_bits.insert(0, f'<a href="mailto:{EMAIL}">{EMAIL}</a>')
     return f"""<!DOCTYPE html>
@@ -127,7 +128,7 @@ def page(path, title, desc, body, *, depth, current="", jsonld=None, og_image=No
 <link rel="stylesheet" href="{p}assets/site.css">
 {ld}
 </head>
-<body>
+<body{body_cls}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="{p}" aria-label="La Bottega di Vita, home"><b>LA BOTTEGA DI</b><i>Vita</i></a>
