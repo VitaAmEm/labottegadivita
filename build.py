@@ -448,6 +448,7 @@ def extras():
               f'<section class="band"><div class="wrap narrow"><span class="it">Oops</span><h1>This page has wandered off</h1><hr class="rule"><p class="lead">Perhaps it was sold, or moved to a new wall.</p><div class="btns"><a class="btn" href="{SITE}/">Back to the studio</a><a class="btn ghost" href="{SITE}/gallery/">Gallery</a></div></div></section>', depth=0)
     (OUT / "404.html").write_text(nf.replace('href="assets/', f'href="{SITE}/assets/').replace('src="assets/', f'src="{SITE}/assets/'))
     (OUT / ".nojekyll").write_text("")
+    (OUT / "CNAME").write_text("labottegadivita.com\n")
 
 
 if __name__ == "__main__":
