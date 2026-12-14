@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://labottegadivita.com/sitemap.xml
