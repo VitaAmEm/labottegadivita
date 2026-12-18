@@ -9,7 +9,7 @@ from PIL import Image
 SITE = "https://labottegadivita.com"
 PHONE = "+371 29225411"
 INSTAGRAM = "labottegadivita"
-EMAIL = ""          # e.g. "hello@labottegadivita.com" once email forwarding is set up
+EMAIL = "hello@labottegadivita.com"
 MAESTRO_IG = "artursagadzanjans"
 SRC_IMAGES = Path(__file__).parent.parent / "Art" / "images"
 FACADE_SRC = Path(__file__).parent.parent / "Art" / "4134E9B9-0373-4D88-BF90-FAA35121DF25.JPEG"
@@ -122,9 +122,8 @@ def page(path, title, desc, body, *, depth, current="", jsonld=None, og_image=No
 <meta property="og:image" content="{og}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" href="{p}assets/fonts/EBGaramond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{p}assets/fonts.css">
 <link rel="stylesheet" href="{p}assets/site.css">
 {ld}
 </head>
@@ -132,15 +131,20 @@ def page(path, title, desc, body, *, depth, current="", jsonld=None, og_image=No
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="{p}" aria-label="La Bottega di Vita, home"><b>LA BOTTEGA DI</b><i>Vita</i></a>
-  <nav class="links" aria-label="Main">{nav}</nav>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav class="links" id="menu" aria-label="Main">{nav}</nav>
 </div></header>
 <main id="main">
 {body}
 </main>
-<footer class="band"><div class="wrap">
-  <div><a class="logo" href="{p}"><b>LA BOTTEGA DI</b><i>Vita</i></a><div>Arte è vita · a family painting studio in Latvia</div></div>
-  <div>{" · ".join(contact_bits)}</div>
-  <div>© 2026 La Bottega di Vita</div>
+<footer class="foot band"><div class="wrap">
+  <div class="fcols">
+    <div><a class="logo" href="{p}"><b>LA BOTTEGA DI</b><i>Vita</i></a><p>Arte è vita. Original paintings, commissions and murals from a family studio in Latvia.</p></div>
+    <div><h2>Explore</h2><ul>{"".join(f'<li><a href="{p}{h}">{t}</a></li>' for h, t in NAV[:5])}</ul></div>
+    <div><h2>Contact</h2><ul>{"".join(f"<li>{c}</li>" for c in contact_bits)}</ul></div>
+    <div><h2>Information</h2><ul><li><a href="{p}privacy/">Privacy policy</a></li><li><a href="{p}contact/">Contact</a></li></ul></div>
+  </div>
+  <div class="fbase"><span>© 2026 La Bottega di Vita · All artworks and images are protected by copyright.</span><span>Made with love in Latvia</span></div>
 </div></footer>
 <script src="{p}assets/site.js" defer></script>
 </body>
@@ -160,7 +164,7 @@ def crumbs(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + "/" + u} for i, (n, u) in enumerate(items)]}
 
-CTA = lambda p: f'''<div class="btns"><a class="btn" href="{DM_URL}" target="_blank" rel="noopener">Message us on Instagram</a><a class="btn ghost" href="{TEL}">Call {PHONE}</a></div>'''
+CTA = lambda p: f'''<div class="btns"><a class="btn" href="mailto:{EMAIL}">Email {EMAIL}</a><a class="btn ghost" href="{DM_URL}" target="_blank" rel="noopener">Message on Instagram</a><a class="btn ghost" href="{TEL}">Call {PHONE}</a></div>'''
 
 
 # ---------- pages ----------
@@ -438,10 +442,40 @@ def contact():
           body, depth=1, current="contact/", jsonld=[ORG, crumbs([("Home", ""), ("Contact", "contact/")])]))
 
 
+def privacy():
+    p = "../"
+    body = f"""
+<section class="band"><div class="wrap narrow legal">
+  <span class="it">Privacy</span><h1>Privacy policy</h1><hr class="rule">
+  <p class="muted">Last updated: 18 December 2026</p>
+  <p>This policy explains how La Bottega di Vita ("we", "us") handles personal data when you visit labottegadivita.com or contact us. We respect your privacy and collect as little as possible.</p>
+  <h2>Who is responsible</h2>
+  <p>The data controller is La Bottega di Vita, a family painting studio in Latvia. You can reach us at <a href="mailto:{EMAIL}">{EMAIL}</a> or {PHONE}.</p>
+  <h2>Visiting the website</h2>
+  <p>We do not use cookies, analytics, advertising trackers or social media plugins. Fonts are served from our own website, not from third parties.</p>
+  <p>The website is hosted by GitHub Pages (GitHub, Inc.). Like every web server, it automatically processes technical data such as your IP address, browser type and the time of your visit, to deliver the pages and keep them secure. We do not use this data to identify you. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</p>
+  <h2>When you contact us</h2>
+  <p>If you email, call or message us on Instagram, we use your name, contact details and message only to answer you, discuss a painting or commission, and arrange a sale or delivery. Legal basis: steps at your request before a contract, and performance of a contract (GDPR Art. 6(1)(b)).</p>
+  <p>Email is forwarded by our domain provider Namecheap to our email inbox. Instagram messages are processed by Meta under its own privacy policy.</p>
+  <h2>Buying a painting</h2>
+  <p>If you buy a painting, we keep the details needed for the sale, delivery and accounting (name, address, contact details, what you bought and the price). We keep accounting records as long as Latvian law requires. Online payments, when offered, are processed by the payment provider; we never see or store your card details.</p>
+  <h2>How long we keep data</h2>
+  <p>Messages that do not lead to a purchase are deleted within 2 years. Sales records are kept for the period required by law.</p>
+  <h2>Your rights</h2>
+  <p>You have the right to access, correct or delete your data, to restrict or object to its use, and to data portability. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> and we will answer within one month. You may also lodge a complaint with the Latvian Data State Inspectorate (Datu valsts inspekcija, <a href="https://www.dvi.gov.lv" target="_blank" rel="noopener">www.dvi.gov.lv</a>).</p>
+  <h2>Images and copyright</h2>
+  <p>All paintings and photographs on this website are protected by copyright. Please do not copy or reuse them without our written permission.</p>
+  <h2>Changes</h2>
+  <p>We may update this policy. The date at the top shows the latest version.</p>
+</div></section>"""
+    write("privacy", page("privacy/", "Privacy Policy", "How La Bottega di Vita handles personal data: no cookies, no tracking, and contact data used only to answer you.",
+          body, depth=1, jsonld=[crumbs([("Home", ""), ("Privacy policy", "privacy/")])]))
+
+
 def extras():
     (OUT / "assets").mkdir(parents=True, exist_ok=True)
-    for f in (ROOT / "assets").iterdir(): shutil.copy(f, OUT / "assets" / f.name)
-    urls = ["", "gallery/", "commissions/", "murals/", "maestro/", "studio/", "contact/"] + [f"art/{w['slug']}/" for w in WORKS]
+    shutil.copytree(ROOT / "assets", OUT / "assets", dirs_exist_ok=True)
+    urls = ["", "gallery/", "commissions/", "murals/", "maestro/", "studio/", "contact/", "privacy/"] + [f"art/{w['slug']}/" for w in WORKS]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
@@ -456,7 +490,7 @@ if __name__ == "__main__":
     if OUT.exists(): shutil.rmtree(OUT)
     OUT.mkdir()
     prep_images()
-    home(); gallery(); commissions(); murals(); maestro(); studio(); contact()
+    home(); gallery(); commissions(); murals(); maestro(); studio(); contact(); privacy()
     for i, w in enumerate(WORKS): artwork(w, i)
     extras()
     print("built", sum(1 for _ in OUT.rglob("*.html")), "pages")
